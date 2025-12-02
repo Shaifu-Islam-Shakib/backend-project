@@ -1,0 +1,16 @@
+config:
+  target: "http://localhost:5001/api/v1"
+  phases:
+    - duration: 10
+      arrivalRate: 1
+      rampTo: 5
+      name: rump up
+    - duration: 10
+      arrivalRate: 5
+      rampTo: 15
+      name: spike
+scenarios: 
+  - name: search movies
+    flow:
+     - get:
+        url: "/movies?page=1&sortBy=updatedAt&sortType=dsc"
